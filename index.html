@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d1228">
+
+    <title>EmotiTune | Music for Your Mood</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="#home" class="brand">
+        <span class="brand-icon">♫</span>
+        <span>Emoti<span class="brand-highlight">Tune</span></span>
+    </a>
+</header>
+
+<main id="home">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">✦ YOUR MOOD, YOUR MUSIC</div>
+
+            <h1>
+                Feel it.<br>
+                <span class="gradient-text">Find your sound.</span>
+            </h1>
+
+            <p class="hero-description">
+                Every emotion has a soundtrack. Describe how you feel
+                or choose an emoji and discover music for your mood.
+            </p>
+
+            <a href="#discover" class="primary-button">
+                Discover your music <span>→</span>
+            </a>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+
+            <div class="music-disc">
+                <div class="disc-center">♫</div>
+            </div>
+
+            <span class="floating-note note-one">♪</span>
+            <span class="floating-note note-two">♫</span>
+            <span class="floating-note note-three">♪</span>
+
+            <div class="floating-card card-top">
+                <span>✦</span>
+                <div>
+                    <small>YOUR MOOD</small>
+                    <strong>Music inside</strong>
+                </div>
+            </div>
+
+            <div class="floating-card card-bottom">
+                <span class="equalizer">▮▯▮▮▯</span>
+                <div>
+                    <small>YOUR NEXT FAVOURITE</small>
+                    <strong>Just one play away</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DISCOVER -->
+    <section class="section discover-section" id="discover">
+
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">LET'S GET PERSONAL</div>
+                <h2>What's your mood today?</h2>
+                <p>Choose either method to discover your soundtrack.</p>
+            </div>
+        </div>
+
+        <!-- OPTION 1: TEXT INPUT -->
+        <div class="input-panel">
+            <div class="option-heading">
+                <span class="option-number">01</span>
+                <div>
+                    <h3>Describe your feelings</h3>
+                    <p>Write a sentence about how you feel.</p>
+                </div>
+            </div>
+
+            <label for="moodText">Your mood</label>
+
+            <textarea
+                id="moodText"
+                maxlength="12000"
+                rows="4"
+                placeholder="I'm feeling happy today because everything is going well..."
+            ></textarea>
+
+            <div class="input-footer">
+                <span id="characterCount">0 / 12000</span>
+
+                <button id="analyzeBtn" class="primary-button" type="button">
+                    <span id="buttonText">Find my music</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- OPTION 2: EMOJI EMOTION SELECTION -->
+        <div class="emotion-picker">
+            <div class="emotion-heading">
+                <div class="option-heading">
+                    <span class="option-number">02</span>
+                    <div>
+                        <h3>Or choose your emotion</h3>
+                        <p>Tap an emoji to find music for that feeling.</p>
+                    </div>
+                </div>
+
+                <span class="emotion-sparkle">✦ ♡</span>
+            </div>
+
+            <div class="emotion-options">
+
+                <button class="emotion-card joy" data-emotion="joy"
+                    type="button" aria-pressed="false">
+                    <span class="emotion-emoji">😊</span>
+                    <span>Joy</span>
+                </button>
+
+                <button class="emotion-card sadness" data-emotion="sadness"
+                    type="button" aria-pressed="false">
+                    <span class="emotion-emoji">😢</span>
+                    <span>Sadness</span>
+                </button>
+
+                <button class="emotion-card love" data-emotion="love"
+                    type="button" aria-pressed="false">
+                    <span class="emotion-emoji">💗</span>
+                    <span>Love</span>
+                </button>
+
+                <button class="emotion-card anger" data-emotion="anger"
+                    type="button" aria-pressed="false">
+                    <span class="emotion-emoji">😠</span>
+                    <span>Anger</span>
+                </button>
+
+                <button class="emotion-card fear" data-emotion="fear"
+                    type="button" aria-pressed="false">
+                    <span class="emotion-emoji">😨</span>
+                    <span>Fear</span>
+                </button>
+
+                <button class="emotion-card surprise" data-emotion="surprise"
+                    type="button" aria-pressed="false">
+                    <span class="emotion-emoji">😮</span>
+                    <span>Surprise</span>
+                </button>
+
+                <button class="emotion-card neutral" data-emotion="neutral"
+                    type="button" aria-pressed="false">
+                    <span class="emotion-emoji">😐</span>
+                    <span>Neutral</span>
+                </button>
+
+            </div>
+        </div>
+
+        <div id="messageBox" class="message hidden"
+             role="status" aria-live="polite"></div>
+
+    </section>
+
+    <!-- RECOMMENDED MUSIC -->
+    <section class="section results-section" id="recommendations">
+
+        <div class="results-heading">
+            <div>
+                <div class="eyebrow">YOUR PERSONAL PLAYLIST</div>
+                <h2 id="resultsTitle">Music picked for you</h2>
+                <p id="resultsSubtitle">
+                    Describe your mood or select an emotion above.
+                </p>
+            </div>
+
+            <div class="result-count hidden" id="resultCount">
+                0 songs
+            </div>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+            <div class="empty-icon">♫</div>
+            <h3>Your soundtrack starts here</h3>
+            <p>
+                Tell us how you feel or select an emoji
+                to discover your music.
+            </p>
+        </div>
+
+        <div id="songsGrid"></div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <a href="#home" class="brand">
+        <span class="brand-icon">♫</span>
+        <span>Emoti<span class="brand-highlight">Tune</span></span>
+    </a>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
